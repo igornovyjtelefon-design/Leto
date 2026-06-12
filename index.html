@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека на лето</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; max-width: 1000px; margin: 0 auto; }
+        .book-card { background: #fff; padding: 20px; border-radius: 10px; text-decoration: none; 
+                     color: #444; font-weight: bold; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+                     transition: transform 0.2s, background 0.2s; border-left: 5px solid #3498db; }
+        .book-card:hover { transform: scale(1.03); background: #3498db; color: white; }
+    </style>
+</head>
+<body>
+
+    <h1>Список литературы на лето</h1>
+    <div class="grid" id="container"></div>
+
+    <script>
+        const books = [
+            {name: "Пушкин: Дубровский", url: "https://ru.wikisource.org/wiki/Дубровский_(Пушкин)"},
+            {name: "Пушкин: Повести Белкина", url: "https://ru.wikisource.org/wiki/Повести_покойного_Ивана_Петровича_Белкина"},
+            {name: "Тургенев: Записки охотника", url: "https://ru.wikisource.org/wiki/Записки_охотника_(Тургенев)"},
+            {name: "Тургенев: Бежин луг", url: "https://ru.wikisource.org/wiki/Бежин_луг_(Тургенев)"},
+            {name: "Куприн: Чудесный доктор", url: "https://ru.wikisource.org/wiki/Чудесный_доктор_(Куприн)"},
+            {name: "Лесков: Левша", url: "https://ru.wikisource.org/wiki/Левша_(Лесков)"},
+            {name: "Чехов: Толстый и тонкий", url: "https://ru.wikisource.org/wiki/Толстый_и_тонкий_(Чехов)"},
+            {name: "Грин: Алые паруса", url: "https://ru.wikisource.org/wiki/Алые_паруса_(Грин)"},
+            {name: "Платонов: Неизвестный цветок", url: "https://ru.wikisource.org/wiki/Неизвестный_цветок_(Платонов)"},
+            {name: "Астафьев: Конь с розовой гривой", url: "https://ru.wikisource.org/wiki/Конь_с_розовой_гривой_(Астафьев)"},
+            {name: "Распутин: Уроки французского", url: "https://ru.wikisource.org/wiki/Уроки_французского_(Распутин)"},
+            {name: "Сервантес: Дон Кихот", url: "https://ru.wikisource.org/wiki/Хитроумный_идальго_Дон_Кихот_Ламанчский"},
+            {name: "Мериме: Маттео Фальконе", url: "https://ru.wikisource.org/wiki/Маттео_Фальконе_(Мериме)"}
+        ];
+
+        const container = document.getElementById('container');
+
+        books.forEach(book => {
+            let a = document.createElement('a');
+            a.className = 'book-card';
+            a.innerText = book.name;
+            a.href = book.url;
+            a.target = "_blank"; // Гарантирует открытие в новой вкладке
+            container.appendChild(a);
+        });
+    </script>
+</body>
+</html>
